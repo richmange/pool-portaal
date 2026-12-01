@@ -432,6 +432,8 @@ views.top10 = () => {
   ${list("👥 Beste koppelspeler", "Winst% in koppels (min. 3 partijen)", A.doublesTop, (r) => `${pct(r.pct)} <span class="mute small">${r.w}/${r.n}</span>`)}
   ${list("🧰 Alleskunner", "Meeste spelsoorten gewonnen/gespeeld, hoogste winst%", A.allround, (r) => `${pct(r.pct)} <span class="mute small">${r.kinds} soorten</span>`)}
   ${list("🔥 Winstreeks", "Op rij gewonnen (huidige reeks)", A.streaks, (r) => r.v)}
+  ${list("🧊 Koelbloedig: hill-hill gewonnen", "Beslissende partijen gewonnen met één punt verschil (4-3 bij 8-ball/koppel, 5-4 bij 9-/10-ball)", A.hillWon || [], (r) => `${r.v} <span class="mute small">${r.o} verloren</span>`)}
+  ${list("😬 Pech: hill-hill verloren", "Beslissende partijen verloren met één punt verschil (3-4 bij 8-ball/koppel, 4-5 bij 9-/10-ball)", A.hillLost || [], (r) => `${r.v} <span class="mute small">${r.o} gewonnen</span>`)}
   ${list("🎯 Straight pool-scorer", "Gemiddeld aantal punten per partij (min. 3 partijen)", A.straightpoints, (r) => fmt(r.avg))}
   <div class="card"><h3>💥 Grootste stunts</h3><div class="mute small" style="margin:-6px 0 8px">Winst op tegenstander met hogere rating</div><ol class="top10">${A.upsets.map((r, i) => `<li><span class="rk">${i + 1}</span><span class="nm">${pl(r.id)} <span class="mute small">won van</span> ${pl(r.opp)}</span><span class="vl">+${r.diff}</span></li>`).join("")}</ol></div>
   </div>`;

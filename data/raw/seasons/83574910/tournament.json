@@ -6236,13 +6236,14 @@
                 "13": "0",
                 "14": "0"
             }
-        }
+        },
+        "teamEditIndividualAccess": "TEAM_MEMBER"
     },
     "access": [
         1160827,
         1162241
     ],
-    "teamEditIndividualAccess": "CAPTAIN",
+    "teamEditIndividualAccess": "TEAM_MEMBER",
     "individualMatchSetup": [
         {
             "matchType": "0",

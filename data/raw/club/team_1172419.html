@@ -12,11 +12,11 @@
     <title>Infinity BiedieBiedie</title>
     <script src="/js/jquery/3.7.1/jquery-3.7.1.min.js"></script>
     <script defer src="https://js.stripe.com/v3/"></script>
-    <script defer type="text/javascript" src="/js/cs/cs.min-1.94.js"></script>
-<script defer type="text/javascript" src="/js/cs/cs.lang.php?v=1.94"></script>
-<script defer type="text/javascript" src="/js/cs/jquery.cs.min-1.94.js"></script>
-<script type="text/javascript" src="/js/cuescore.min-1.94.js"></script>
-    <script id="cs-code-api-js" data-version="4.08" defer type="text/javascript" src="https://api.cuescore.com/js/CueScore.min-4.08.js"></script>
+    <script defer type="text/javascript" src="/js/cs/cs.min-1.96.js"></script>
+<script defer type="text/javascript" src="/js/cs/cs.lang.php?v=1.96"></script>
+<script defer type="text/javascript" src="/js/cs/jquery.cs.min-1.96.js"></script>
+<script type="text/javascript" src="/js/cuescore.min-1.96.js"></script>
+    <script id="cs-code-api-js" data-version="4.09" defer type="text/javascript" src="https://api.cuescore.com/js/CueScore.min-4.09.js"></script>
     <link rel="apple-touch-icon-precomposed" sizes="57x57" href="/apple-touch-icon-57x57.png" />
     <link rel="apple-touch-icon-precomposed" sizes="60x60" href="/apple-touch-icon-60x60.png" />
     <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/apple-touch-icon-72x72.png" />
@@ -50,7 +50,7 @@
     <meta name="msapplication-wide310x150logo" content="/mstile-310x150.png" />
     <meta name="msapplication-square310x310logo" content="/mstile-310x310.png" />
     <link href="//fonts.googleapis.com/css?family=Open+Sans:400,600,700,800" rel="stylesheet" type="text/css">
-    <link id="cs-code-main-css" data-version="2.04" href="/css/cuescore.min-2.04.css" rel="stylesheet" type="text/css">
+    <link id="cs-code-main-css" data-version="2.05" href="/css/cuescore.min-2.05.css" rel="stylesheet" type="text/css">
     <link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419" hreflang="x-default" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=no" hreflang="no" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=fr" hreflang="fr" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=el" hreflang="el" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=de" hreflang="de" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=nl" hreflang="nl" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=mk" hreflang="mk" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=fi" hreflang="fi" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=es" hreflang="es" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=sq" hreflang="sq" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=ru" hreflang="ru" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=se" hreflang="se" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=pl" hreflang="pl" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=it" hreflang="it" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=pt" hreflang="pt" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=hr" hreflang="hr" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=sk" hreflang="sk" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=ja" hreflang="ja" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=da" hreflang="da" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=zh" hreflang="zh" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=cs" hreflang="cs" /><link rel="alternate" href="//cuescore.com/team/Infinity+BiedieBiedie/1172419?lang=hu" hreflang="hu" />
     <link rel="canonical" href="https://cuescore.com/team/Infinity+BiedieBiedie/1172419" /><meta property="fb:app_id" content="339170092957037" /><meta property="og:site_name" content="CueScore"/><meta property="og:type" content="article" /><meta property="og:image" content="https://img.cuescore.com/image/d/4/d38440c9598e16a7de2d8e0421c9870b.png?t=1767700740" />
 <meta property="og:image:width" content="768" />
@@ -920,7 +920,7 @@ function loadParticipantsView (id) {
 button.feedback { background: #467df7 url(/img/material/feedback-icon-white.svg) left 8px center/ 20px no-repeat; border-radius: 4px; color: #fff; padding: 8px 16px 8px 32px; border: 0; font-weight: 600; cursor: pointer; }
 button.feedback:hover { opacity: 0.8; }
 </style>
-<div id="cs-feedback-container">
+<div id="cs-feedback-container" class="noPrint">
   <button class="save feedback" onclick="CueScore.ModalLoader.open('<cs-feedback></cs-feedback>','top');">Feedback</button>
 </div>
 <div id="Footer">

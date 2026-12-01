@@ -519,6 +519,23 @@ def build(comp):
             sp.append({"id": pid, "pts": fw, "n": n, "avg": fw / n})
     awards["straightpoints"] = sorted(sp, key=lambda r: -r["avg"])[:10]
 
+    # hill-hill: uitslag race-(race-1) bij 8-/9-/10-ball en koppels (geen straight pool); koppelspelers krijgen elk 1
+    hw, hl = {}, {}
+    for mm in matches:
+        if mm["status"] != "finished":
+            continue
+        for g in mm["games"]:
+            if g["d"] == 5 or not g["r"] or max(g["sa"], g["sb"]) != g["r"] or min(g["sa"], g["sb"]) != g["r"] - 1:
+                continue
+            wn, ls = (g["a"], g["b"]) if g["sa"] > g["sb"] else (g["b"], g["a"])
+            for pid in wn: hw[pid] = hw.get(pid, 0) + 1
+            for pid in ls: hl[pid] = hl.get(pid, 0) + 1
+    def hh(dct, other):
+        return sorted([{"id": pid, "v": v, "o": other.get(pid, 0)} for pid, v in dct.items() if pid in players],
+                      key=lambda r: (-r["v"], r["o"]))[:10]
+    awards["hillWon"] = hh(hw, hl)
+    awards["hillLost"] = hh(hl, hw)
+
     # ---- verbeterpunten
     tips = {"teams": {}, "players": {}}
     lg = {d: (v[1] / v[0] if v[0] else None) for d, v in league_disc.items()}
