@@ -423,6 +423,9 @@ views.mvp = () => {
 views.top10 = () => {
   const A = D.awards;
   const list = (title, sub, rows, val) => `<div class="card"><h3>${title}</h3><div class="mute small" style="margin:-6px 0 8px">${sub}</div>${rows.length ? `<ol class="top10">${rows.map((r, i) => `<li><span class="rk">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</span><span class="nm">${pl(r.id)} <span class="mute small">${esc(T[P[r.id]?.team]?.name ?? "")}</span></span><span class="vl">${val(r)}</span></li>`).join("")}</ol>` : '<p class="mute small">Nog geen data.</p>'}</div>`;
+  const hillList = (title, rows, key) => `<div class="card"><h3>${title}</h3><div class="mute small" style="margin:-6px 0 8px">Partijen die op het laatste punt werden beslist (4-3 bij 8-ball/koppel, 5-4 bij 9-/10-ball) · <a href="#/top10" onclick="document.getElementById('hillbal').scrollIntoView();return false">alle spelers ↓</a></div>${rows.length ? `<ol class="top10">${rows.map((r, i) => `<li><span class="rk">${i + 1}</span><span class="nm">${pl(r.id)} <span class="mute small">${esc(T[P[r.id]?.team]?.name ?? "")}</span></span><span class="vl"><span class="${key === "w" ? "win" : "lose"}">${key === "w" ? r.v + " gewonnen" : r.v + " verloren"}</span> <span class="mute small">· ${key === "w" ? r.o + " verloren" : r.o + " gewonnen"}</span></span></li>`).join("")}</ol>` : '<p class="mute small">Nog geen data.</p>'}</div>`;
+  const hillAll = D.awards.hillAll || [];
+  const hillTable = hillAll.length ? `<div class="card tw" id="hillbal" style="margin-top:16px"><h3>🎯 Hill-hill balans <small class="mute">alle spelers · klik op een kolomkop om te sorteren</small></h3><table class="sortable"><thead><tr><th data-s>Speler</th><th data-s>Team</th><th class="n" data-s>Gewonnen</th><th class="n" data-s>Verloren</th><th class="n" data-s>Totaal</th><th class="n" data-s>Winst%</th></tr></thead><tbody>${hillAll.map((r) => { const n = r.w + r.l; return `<tr class="${P[r.id]?.team === myTeam() ? "me" : ""}"><td>${pl(r.id)}</td><td class="small">${tl(P[r.id]?.team)}</td><td class="n win">${r.w}</td><td class="n lose">${r.l}</td><td class="n">${n}</td><td class="n" data-v="${r.w / n}">${pct(r.w / n)}</td></tr>`; }).join("")}</tbody></table></div>` : "";
   return `<h1>Top 10 &amp; awards</h1><div class="grid g3">
   ${list("⭐ MVP", "CueScore MVP-score (min. 5 potten gespeeld) · <a href=\"#/mvp\">volledige lijst →</a>", A.mvp, (r) => `${fmt(r.v)}% <span class="mute small">${r.n} potten</span>`)}
   ${list("🏆 Hoogste rating", "KNBB Pool Rating", A.rating, (r) => r.v)}
@@ -432,11 +435,11 @@ views.top10 = () => {
   ${list("👥 Beste koppelspeler", "Winst% in koppels (min. 3 partijen)", A.doublesTop, (r) => `${pct(r.pct)} <span class="mute small">${r.w}/${r.n}</span>`)}
   ${list("🧰 Alleskunner", "Meeste spelsoorten gewonnen/gespeeld, hoogste winst%", A.allround, (r) => `${pct(r.pct)} <span class="mute small">${r.kinds} soorten</span>`)}
   ${list("🔥 Winstreeks", "Op rij gewonnen (huidige reeks)", A.streaks, (r) => r.v)}
-  ${list("🧊 Koelbloedig: hill-hill gewonnen", "Beslissende partijen gewonnen met één punt verschil (4-3 bij 8-ball/koppel, 5-4 bij 9-/10-ball)", A.hillWon || [], (r) => `${r.v} <span class="mute small">${r.o} verloren</span>`)}
-  ${list("😬 Pech: hill-hill verloren", "Beslissende partijen verloren met één punt verschil (3-4 bij 8-ball/koppel, 4-5 bij 9-/10-ball)", A.hillLost || [], (r) => `${r.v} <span class="mute small">${r.o} gewonnen</span>`)}
+  ${hillList("🧊 Koelbloedig: hill-hill gewonnen", A.hillWon || [], "w")}
+  ${hillList("😬 Pech: hill-hill verloren", A.hillLost || [], "l")}
   ${list("🎯 Straight pool-scorer", "Gemiddeld aantal punten per partij (min. 3 partijen)", A.straightpoints, (r) => fmt(r.avg))}
   <div class="card"><h3>💥 Grootste stunts</h3><div class="mute small" style="margin:-6px 0 8px">Winst op tegenstander met hogere rating</div><ol class="top10">${A.upsets.map((r, i) => `<li><span class="rk">${i + 1}</span><span class="nm">${pl(r.id)} <span class="mute small">won van</span> ${pl(r.opp)}</span><span class="vl">+${r.diff}</span></li>`).join("")}</ol></div>
-  </div>`;
+  </div>${hillTable}`;
 };
 
 const present = {}; // teamId -> Set aanwezige spelers (blijft onthouden tijdens het bezoek)

@@ -533,6 +533,8 @@ def build(comp):
     def hh(dct, other):
         return sorted([{"id": pid, "v": v, "o": other.get(pid, 0)} for pid, v in dct.items() if pid in players],
                       key=lambda r: (-r["v"], r["o"]))[:10]
+    awards["hillAll"] = sorted([{"id": pid, "w": hw.get(pid, 0), "l": hl.get(pid, 0)} for pid in set(hw) | set(hl) if pid in players],
+                               key=lambda r: (-(r["w"] + r["l"]), -r["w"]))
     awards["hillWon"] = hh(hw, hl)
     awards["hillLost"] = hh(hl, hw)
 
